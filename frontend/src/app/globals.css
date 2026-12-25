@@ -2,8 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+html[data-theme="dark"] {
+    --bg: #09090b;
+    --surface: #111115;
+    --surface-elevated: #18181d;
+    --surface-hover: #202027;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65);
     color-scheme: dark;
+}
+
+html[data-theme="light"] {
+    --bg: #f4f4f5;
+    --surface: #ffffff;
+    --surface-elevated: #f9fafb;
+    --surface-hover: #f1f5f9;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.16);
+    --text: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgba(5, 150, 105, 0.12);
+    --danger: #dc2626;
+    --warn: #d97706;
+    --shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.12);
+    color-scheme: light;
 }
 
 * {
@@ -12,12 +47,22 @@
 
 body {
     margin: 0;
-    background: #07111b;
-    color: #d8e7f3;
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-mono-code {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 button,
-input {
-    font: inherit;
+input,
+select,
+textarea {
+    font-family: inherit;
+    touch-action: manipulation;
 }

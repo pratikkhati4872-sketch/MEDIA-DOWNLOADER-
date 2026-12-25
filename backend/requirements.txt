@@ -1,6 +1,7 @@
-fastapi
-uvicorn
-yt-dlp>=2024.01.01
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+yt-dlp>=2026.8.19
+pydantic>=2.9.0
 pypdf
 python-multipart
 httpx

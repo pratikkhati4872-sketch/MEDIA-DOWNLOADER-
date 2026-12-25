@@ -3,7 +3,7 @@ from pathlib import PurePath
 
 from fastapi import APIRouter, File, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
-from pypdf import PdfMerger, PdfReader
+from pypdf import PdfReader, PdfWriter
 
 router = APIRouter()
 
@@ -25,12 +25,12 @@ async def merge_pdfs(files: list[UploadFile] = File(...)):
             content={'status': 'error', 'message': 'All files must have a .pdf extension.'},
         )
 
-    merger = PdfMerger()
+    writer = PdfWriter()
     try:
         for file in files:
-            merger.append(BytesIO(await file.read()))
+            writer.append(BytesIO(await file.read()))
         output = BytesIO()
-        merger.write(output)
+        writer.write(output)
         output.seek(0)
         return StreamingResponse(
             output,
@@ -45,7 +45,7 @@ async def merge_pdfs(files: list[UploadFile] = File(...)):
             content={'status': 'error', 'message': str(error)},
         )
     finally:
-        merger.close()
+        writer.close()
 
 
 @router.post('/pdf/extract-text')
